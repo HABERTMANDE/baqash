@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | BAQASH Season Two</title>
+<meta name="description" content="Register for BAQASH Season Two. When Young People Arise. Theme: Rise Up, Ezra 10:4. 19 to 21 February 2027, FEM Family Church, Mombasa.">
+<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="glow glow-left"></div>
+<div class="glow glow-right"></div>
+
+<nav>
+  <a href="index.html" class="logo">BAQASH<span>WHEN YOUNG PEOPLE ARISE</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+</nav>
+
+<div class="menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="index.html#about">About BAQASH</a>
+  <a href="index.html#mandate">The Mandate</a>
+  <a href="index.html#pillars">The Four Pillars</a>
+  <a href="index.html#gathering">Season Two</a>
+  <a href="register.html">Register</a>
+  <a href="index.html#partner">Partner</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<section style="padding-top:170px">
+  <div class="container register-wrap center">
+    <p class="eyebrow">Anistemi BAQASH. Season Two</p>
+    <h1 class="title">REGISTER<br><span class="outline">TO ARISE</span></h1>
+    <p class="lead">Theme: <b>RISE UP</b> (Ezra 10:4)<br>
+    19 to 21 February 2027. FEM Family Church, Mombasa. 6PM to 6AM</p>
+    <p class="lead"><b id="regCount">Registration is open.</b></p>
+
+    <div class="register-box">
+      <form id="registerForm">
+        <label for="rName">Full Name</label>
+        <input id="rName" placeholder="e.g. Herbert Mande Murunga" required>
+
+        <label for="rPhone">Phone / WhatsApp</label>
+        <input id="rPhone" placeholder="e.g. 07XX XXX XXX" required>
+
+        <label for="rFrom">Where are you coming from?</label>
+        <input id="rFrom" placeholder="e.g. Nairobi, Diani, Mombasa" required>
+
+        <label for="rTeam">Coming alone or as a team? How many people total?</label>
+        <input id="rTeam" type="number" min="1" value="1" required>
+
+        <label for="rExpect">Your expectation</label>
+        <textarea id="rExpect" rows="4" placeholder="e.g. I am expectant of this move of God coming to Mombasa. I will be joining."></textarea>
+
+        <button class="btn btn-gold" type="submit" style="width:100%">Register Me</button>
+        <p id="regDone" hidden></p>
+        <p class="muted" style="margin-top:14px">Your name, where you are coming from, and your expectation will appear below. Your phone number stays private.</p>
+      </form>
+    </div>
+
+    <p class="eyebrow" style="margin-top:70px">Who Is Coming</p>
+    <h2 class="title" style="font-size:clamp(34px,6vw,64px)">EXPECTATION<br><span class="outline">WALL</span></h2>
+    <div id="expectWall" class="partner-grid" style="text-align:left"></div>
+
+    <div style="margin-top:50px">
+      <a href="index.html#partner" class="btn">Partner for Season Two</a>
+      <a href="index.html" class="btn">Back Home</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-box">
+    <div>
+      <div class="logo">BAQASH<span>WHEN YOUNG PEOPLE ARISE</span></div>
+      <p>When young people pray, prepare for anything. Theme: Rise Up (Ezra 10:4).</p>
+    </div>
+    <div>
+      <h5>BAQASH</h5>
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About BAQASH</a>
+      <a href="index.html#pillars">The Four Pillars</a>
+      <a href="index.html#gathering">Season Two</a>
+      <a href="register.html">Register</a>
+      <a href="index.html#partner">Partner</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div>
+      <h5>Contact Info</h5>
+      <p>Mombasa, Kenya</p>
+      <p>bakash.est26@gmail.com</p>
+      <p>+254 795 155 158</p>
+    </div>
+    <div>
+      <h5>Newsletter</h5>
+      <p>Join our subscribers list to get the latest updates.</p>
+      <form id="newsForm" class="news"><input placeholder="Your Email" required><button aria-label="Subscribe">›</button></form>
+    </div>
+  </div>
+  <p class="copyright">Copyright 2026. All Rights Reserved by BAQASH.</p>
+</footer>
+
+<script src="product.js?v=2"></script>
+</body>
+</html>
