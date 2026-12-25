@@ -152,18 +152,36 @@ function renderRegistrations(list) {
   }
 }
 
-async function loadRegistrations() {
+function loadRegistrations() {
   renderRegistrations([]);
-  try {
-    const res = await fetch(SHEET_URL + "?t=" + Date.now(), { redirect: "follow" });
-    const text = await res.text();
-    const data = JSON.parse(text);
-    renderRegistrations(Array.isArray(data) ? data : []);
-  } catch (e) {
+  const callbackName = "baqashCallback" + Date.now();
+  const script = document.createElement("script");
+
+  const timer = setTimeout(() => {
     const wall = document.getElementById("expectWall");
-    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations failed: ${escapeHtml(e.message)}</p></div>`;
-    console.error("BAQASH load failed", e);
+    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations timed out. Please refresh.</p></div>`;
+    cleanup();
+  }, 10000);
+
+  function cleanup() {
+    clearTimeout(timer);
+    delete window[callbackName];
+    script.remove();
   }
+
+  window[callbackName] = function(data) {
+    renderRegistrations(Array.isArray(data) ? data : []);
+    cleanup();
+  };
+
+  script.onerror = function() {
+    const wall = document.getElementById("expectWall");
+    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations failed. Please refresh.</p></div>`;
+    cleanup();
+  };
+
+  script.src = SHEET_URL + "?callback=" + callbackName + "&t=" + Date.now();
+  document.body.appendChild(script);
 }
 
 loadRegistrations();
