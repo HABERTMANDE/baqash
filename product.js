@@ -152,16 +152,13 @@ function renderRegistrations(list) {
   }
 }
 
-function loadRegistrations() {
-  renderRegistrations([]);
-  const callbackName = "baqashCallback" + Date.now();
+function sheetRequest(params, onSuccess, onError) {
+  const callbackName = "baqashCallback" + Date.now() + Math.floor(Math.random() * 100000);
   const script = document.createElement("script");
+  params.callback = callbackName;
+  params.t = Date.now();
 
-  const timer = setTimeout(() => {
-    const wall = document.getElementById("expectWall");
-    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations timed out. Please refresh.</p></div>`;
-    cleanup();
-  }, 10000);
+  const timer = setTimeout(() => { cleanup(); if (onError) onError(); }, 15000);
 
   function cleanup() {
     clearTimeout(timer);
@@ -170,18 +167,25 @@ function loadRegistrations() {
   }
 
   window[callbackName] = function(data) {
-    renderRegistrations(Array.isArray(data) ? data : []);
     cleanup();
+    if (onSuccess) onSuccess(Array.isArray(data) ? data : []);
   };
 
   script.onerror = function() {
-    const wall = document.getElementById("expectWall");
-    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations failed. Please refresh.</p></div>`;
     cleanup();
+    if (onError) onError();
   };
 
-  script.src = SHEET_URL + "?callback=" + callbackName + "&t=" + Date.now();
+  script.src = SHEET_URL + "?" + new URLSearchParams(params).toString();
   document.body.appendChild(script);
+}
+
+function loadRegistrations() {
+  renderRegistrations([]);
+  sheetRequest({}, renderRegistrations, () => {
+    const wall = document.getElementById("expectWall");
+    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations failed. Please refresh.</p></div>`;
+  });
 }
 
 loadRegistrations();
@@ -190,10 +194,11 @@ loadRegistrations();
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-  registerForm.addEventListener("submit", async e => {
+  registerForm.addEventListener("submit", e => {
     e.preventDefault();
 
     const entry = {
+      action: "register",
       name: document.getElementById("rName").value.trim(),
       phone: document.getElementById("rPhone").value.trim(),
       from: document.getElementById("rFrom").value.trim(),
@@ -205,33 +210,23 @@ if (registerForm) {
     const done = document.getElementById("regDone");
     if (btn) { btn.disabled = true; btn.textContent = "Registering..."; }
 
-    try {
-      await fetch(SHEET_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify(entry)
-      });
-
+    sheetRequest(entry, list => {
+      renderRegistrations(list);
       registerForm.reset();
       document.getElementById("rTeam").value = 1;
-
       if (done) {
         done.textContent = entry.name + ", you have registered. See you in Mombasa.";
         done.removeAttribute("hidden");
       }
-
-      setTimeout(loadRegistrations, 1500);
-      setTimeout(loadRegistrations, 4000);
+      if (btn) { btn.disabled = false; btn.textContent = "Register Me"; }
       document.getElementById("expectWall")?.scrollIntoView({ behavior: "smooth" });
-    } catch (err) {
+    }, () => {
       if (done) {
         done.textContent = "Network problem. Please try again.";
         done.removeAttribute("hidden");
       }
-    }
-
-    if (btn) { btn.disabled = false; btn.textContent = "Register Me"; }
+      if (btn) { btn.disabled = false; btn.textContent = "Register Me"; }
+    });
   });
 }
 
