@@ -1,5 +1,7 @@
 // BAQASH product.js
 
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwf4DWtIlqnHsyPwHhS036pfpJ_NmByJRCiu90jm4xFMRzgvjwwGTTv60Jw9C9PKnKU/exec";
+
 // Menu
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.getElementById("menu");
@@ -111,50 +113,63 @@ Please send me payment details.`;
   });
 }
 
-// Registration wall
-// NOTE: This version stores on the same phone/browser for testing.
-// Next step is connecting it to a Google Sheet so everyone sees the same list.
-function getRegistrations() {
-  try { return JSON.parse(localStorage.getItem("baqashRegistrations")) || []; }
-  catch { return []; }
-}
-
+// Registration wall, connected to Google Sheets
+// Everyone sees the same list, it does not disappear on refresh
 function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, c => ({
+  return String(str || "").replace(/[&<>"']/g, c => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   }[c]));
 }
 
-function renderRegistrations() {
-  const list = getRegistrations();
+function renderRegistrations(list) {
   const wall = document.getElementById("expectWall");
   const count = document.getElementById("regCount");
   const totalPeople = list.reduce((sum, r) => sum + (Number(r.team) || 1), 0);
 
   if (count) {
     count.textContent = list.length
-      ? totalPeople + (totalPeople === 1 ? " person has" : " people have") + " registered."
-      : "Registration is open.";
+      ? totalPeople + (totalPeople === 1 ? " person has" : " people have") + " registered. Registration is open."
+      : "Registration is open. Be the first to register.";
   }
 
   if (wall) {
-    wall.innerHTML = list.slice().reverse().map(r => `
+    // Rolling box: fixed height, scrolls inside so 100+ comments do not stretch the page
+    wall.style.maxHeight = "520px";
+    wall.style.overflowY = "auto";
+    wall.style.paddingRight = "6px";
+    wall.style.marginTop = "30px";
+
+    wall.innerHTML = list.length ? list.map(r => `
       <div class="card">
         <h4>${escapeHtml(r.name)} has registered</h4>
-        <p>${escapeHtml(r.from || "")}${r.team > 1 ? " • Team of " + escapeHtml(r.team) : ""}</p>
-        ${r.expectation ? `<p style="margin-top:10px;color:#e6c887">"${escapeHtml(r.expectation)}"</p>` : ""}
+        <p>${escapeHtml(r.from || "")}${Number(r.team) > 1 ? " • Team of " + escapeHtml(r.team) : ""}</p>
+        ${(r.expect || r.expectation) ? `<p style="margin-top:10px;color:#e6c887">"${escapeHtml(r.expect || r.expectation)}"</p>` : ""}
       </div>
-    `).join("");
+    `).join("") : `
+      <div class="card">
+        <p>No registrations yet. Your expectation will appear here.</p>
+      </div>`;
   }
 }
 
-renderRegistrations();
+async function loadRegistrations() {
+  try {
+    const res = await fetch(SHEET_URL + "?t=" + Date.now());
+    const data = await res.json();
+    renderRegistrations(Array.isArray(data) ? data : []);
+  } catch (e) {
+    const count = document.getElementById("regCount");
+    if (count) count.textContent = "Registration is open.";
+  }
+}
+
+loadRegistrations();
 
 // Registration form, used on register.html
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-  registerForm.addEventListener("submit", e => {
+  registerForm.addEventListener("submit", async e => {
     e.preventDefault();
 
     const entry = {
@@ -162,22 +177,40 @@ if (registerForm) {
       phone: document.getElementById("rPhone").value.trim(),
       from: document.getElementById("rFrom").value.trim(),
       team: Number(document.getElementById("rTeam").value) || 1,
-      expectation: document.getElementById("rExpect").value.trim(),
-      date: new Date().toISOString()
+      expect: document.getElementById("rExpect").value.trim()
     };
 
-    const list = getRegistrations();
-    list.push(entry);
-    localStorage.setItem("baqashRegistrations", JSON.stringify(list));
-    renderRegistrations();
-    registerForm.reset();
-
+    const btn = registerForm.querySelector("button[type=submit]");
     const done = document.getElementById("regDone");
-    if (done) {
-      done.textContent = entry.name + ", you have registered. See you in Mombasa.";
-      done.removeAttribute("hidden");
+    if (btn) { btn.disabled = true; btn.textContent = "Registering..."; }
+
+    try {
+      await fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(entry)
+      });
+
+      registerForm.reset();
+      document.getElementById("rTeam").value = 1;
+
+      if (done) {
+        done.textContent = entry.name + ", you have registered. See you in Mombasa.";
+        done.removeAttribute("hidden");
+      }
+
+      setTimeout(loadRegistrations, 1500);
+      setTimeout(loadRegistrations, 4000);
+      document.getElementById("expectWall")?.scrollIntoView({ behavior: "smooth" });
+    } catch (err) {
+      if (done) {
+        done.textContent = "Network problem. Please try again.";
+        done.removeAttribute("hidden");
+      }
     }
-    document.getElementById("expectWall")?.scrollIntoView({ behavior: "smooth" });
+
+    if (btn) { btn.disabled = false; btn.textContent = "Register Me"; }
   });
 }
 
