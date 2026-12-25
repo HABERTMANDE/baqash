@@ -35,12 +35,12 @@ nav{
   position:fixed;top:0;left:0;right:0;z-index:50;
   display:flex;justify-content:space-between;align-items:center;
   padding:20px 4%;
-  background:linear-gradient(to bottom,rgba(7,7,7,.92),rgba(7,7,7,0));
+  background:linear-gradient(to bottom,rgba(7,7,7,.95),rgba(7,7,7,.75) 70%,rgba(7,7,7,0));
 }
 .logo{font-weight:900;letter-spacing:.22em;font-size:22px;line-height:1}
-.logo span{display:block;font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:6px;font-weight:700}
+.logo span{display:block;font-size:8px;letter-spacing:.32em;color:var(--gold);margin-top:6px;font-weight:700;white-space:nowrap}
 .menu-btn{
-  width:52px;height:52px;border:1px solid var(--line);border-radius:50%;
+  width:52px;height:52px;flex:0 0 52px;border:1px solid var(--line);border-radius:50%;
   background:rgba(255,255,255,.03);cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
 }
@@ -50,11 +50,11 @@ nav{
 
 .menu{
   position:fixed;inset:0;z-index:40;background:rgba(5,5,5,.97);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  opacity:0;pointer-events:none;transition:.35s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  opacity:0;pointer-events:none;transition:.35s;padding:90px 20px 30px;overflow-y:auto;
 }
 .menu.open{opacity:1;pointer-events:auto}
-.menu a{font-size:clamp(28px,6vw,52px);font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.menu a{font-size:clamp(26px,6vw,48px);font-weight:900;text-transform:uppercase;letter-spacing:.04em;text-align:center}
 .menu a:hover{color:var(--gold)}
 
 /* Headings */
@@ -70,7 +70,7 @@ nav{
   color:transparent;
   -webkit-text-stroke:1.5px var(--text);
 }
-section{position:relative;z-index:1;padding:110px 0}
+section{position:relative;z-index:1;padding:110px 0;scroll-margin-top:80px}
 
 /* Buttons */
 .btn{
@@ -86,7 +86,7 @@ section{position:relative;z-index:1;padding:110px 0}
 .hero{
   min-height:100vh;position:relative;z-index:1;
   display:flex;align-items:center;
-  padding:150px 0 110px;overflow:hidden;
+  padding:170px 0 110px;overflow:hidden;
   background:
     linear-gradient(90deg,rgba(5,5,5,.97) 0%,rgba(5,5,5,.88) 48%,rgba(5,5,5,.55) 100%),
     linear-gradient(to bottom,rgba(5,5,5,.35),rgba(5,5,5,.98)),
@@ -129,14 +129,20 @@ section{position:relative;z-index:1;padding:110px 0}
 .about-grid,.gather-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;margin-top:58px;
 }
-.about-grid img,.gather-grid img{
+.about-grid img{
   width:100%;height:560px;object-fit:cover;border-radius:28px;border:1px solid var(--line);
   filter:grayscale(.35) sepia(.22) brightness(.9);
 }
+/* Poster: show full poster, no crop, no colour filter */
+.gather-grid img{
+  width:100%;height:auto;max-height:720px;object-fit:contain;
+  border-radius:24px;border:1px solid var(--line);background:#0c0c0c;
+}
 .about-grid h3,.gather-grid h3{font-size:clamp(30px,4vw,48px);line-height:1.1;margin-bottom:20px}
 .about-grid p,.gather-grid p{color:var(--muted);margin-bottom:18px}
-.about-grid .btn,.gather-grid .btn{margin-top:8px}
+.about-grid .btn,.gather-grid .btn{margin-top:8px;margin-right:8px}
 .scripture{color:var(--gold2) !important;font-weight:700;letter-spacing:.04em}
+#readMore p{color:var(--muted)}
 
 /* Progression */
 .progression{
@@ -151,13 +157,10 @@ section{position:relative;z-index:1;padding:110px 0}
 .progression p{color:var(--muted)}
 
 /* Four Pillars bars */
-.bars{
-  display:flex;gap:12px;height:560px;margin-top:48px;
-}
+.bars{display:flex;gap:12px;height:560px;margin-top:48px}
 .bar{
   position:relative;flex:1;overflow:hidden;border-radius:24px;cursor:pointer;
-  border:1px solid rgba(255,255,255,.08);transition:flex .65s ease;
-  background:#111;
+  border:1px solid rgba(255,255,255,.08);transition:flex .65s ease;background:#111;
 }
 .bar.active{flex:4.2}
 .bar img{
@@ -186,7 +189,7 @@ section{position:relative;z-index:1;padding:110px 0}
 }
 .bar.active .bar-label{opacity:0}
 
-/* Partner cards */
+/* Partner and registration cards */
 .partner-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;
 }
@@ -197,6 +200,23 @@ section{position:relative;z-index:1;padding:110px 0}
 .card:hover{border-color:var(--line);transform:translateY(-5px)}
 .card h4{font-size:21px;margin-bottom:10px}
 .card p{color:var(--muted)}
+#regCount{color:var(--gold2);font-size:20px}
+#expectWall:empty{margin-top:0}
+
+/* Register page */
+.register-wrap{max-width:760px;margin:0 auto}
+.register-box{
+  background:linear-gradient(160deg,var(--panel2),#0c0c0c);
+  border:1px solid var(--line);border-radius:28px;padding:34px;margin-top:48px;text-align:left;
+}
+.register-box label{
+  display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:800;margin-bottom:8px;
+}
+#regDone{
+  border:1px solid var(--line);background:rgba(201,164,92,.12);color:var(--gold2);
+  border-radius:16px;padding:16px 18px;margin-top:18px;font-weight:700;
+}
 
 /* Contact */
 .contact-grid{
@@ -236,27 +256,27 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.08);pa
 
 /* Mobile */
 @media(max-width:900px){
-  section{padding:78px 0}
+  section{padding:88px 0 78px}
   .about-grid,.gather-grid,.contact-grid{grid-template-columns:1fr}
-  .about-grid img,.gather-grid img{height:380px}
+  .about-grid img{height:380px}
+  .gather-grid img{max-height:none}
   .progression{grid-template-columns:1fr 1fr}
   .partner-grid{grid-template-columns:1fr 1fr}
   .foot-box{grid-template-columns:1fr 1fr}
   .badge{display:none}
-
   .bars{flex-direction:column;height:auto}
   .bar{min-height:92px;flex:none}
   .bar.active{min-height:430px}
-  .bar-label{
-    writing-mode:horizontal-tb;transform:none;left:24px;bottom:30px;
-  }
+  .bar-label{writing-mode:horizontal-tb;transform:none;left:24px;bottom:30px}
   .bar-text{min-width:0;padding:26px}
 }
 
 @media(max-width:560px){
-  .hero{padding-top:125px}
+  .hero{padding-top:145px}
+  .logo{font-size:19px}
   .countdown{grid-template-columns:repeat(4,1fr);gap:7px}
   .countdown-box{padding:18px}
   .progression,.partner-grid,.foot-box,.form-row{grid-template-columns:1fr}
   .hero-actions .btn{width:100%;text-align:center}
+  .register-box{padding:24px}
 }
