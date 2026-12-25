@@ -133,7 +133,6 @@ section{position:relative;z-index:1;padding:110px 0;scroll-margin-top:80px}
   width:100%;height:560px;object-fit:cover;border-radius:28px;border:1px solid var(--line);
   filter:grayscale(.35) sepia(.22) brightness(.9);
 }
-/* Poster: show full poster, no crop, no colour filter */
 .gather-grid img{
   width:100%;height:auto;max-height:720px;object-fit:contain;
   border-radius:24px;border:1px solid var(--line);background:#0c0c0c;
@@ -218,6 +217,71 @@ section{position:relative;z-index:1;padding:110px 0;scroll-margin-top:80px}
   border-radius:16px;padding:16px 18px;margin-top:18px;font-weight:700;
 }
 
+/* BAQASH Revival Streams */
+.chapters-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;
+}
+.chapter-card{
+  background:linear-gradient(160deg,var(--panel2),#0c0c0c);
+  border:1px solid rgba(255,255,255,.07);border-radius:24px;
+  padding:30px;transition:.3s;position:relative;overflow:hidden;
+}
+.chapter-card:hover{border-color:var(--line);transform:translateY(-5px)}
+.chapter-card.next{
+  border-color:var(--gold);
+  background:linear-gradient(160deg,#1d170b,#0c0c0c);
+}
+.chapter-num{
+  display:block;font-size:56px;font-weight:900;line-height:1;margin-bottom:18px;
+  color:transparent;-webkit-text-stroke:1.5px rgba(230,200,135,.65);
+}
+.chapter-card h3{font-size:24px;letter-spacing:.08em;margin-bottom:6px}
+.chapter-place{color:var(--text);font-size:18px}
+.chapter-status{
+  margin-top:16px;color:var(--gold2);text-transform:uppercase;
+  letter-spacing:.24em;font-size:11px;font-weight:800;
+}
+
+/* Support BAQASH Revival Streams */
+.support-box{
+  max-width:760px;margin:56px auto 0;scroll-margin-top:100px;
+  background:linear-gradient(160deg,var(--panel2),#0c0c0c);
+  border:1px solid var(--line);border-radius:28px;padding:38px;text-align:left;
+}
+.support-box h3{font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:14px}
+.support-box>p{color:var(--muted);margin-bottom:10px}
+.support-box label{
+  display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);font-weight:800;margin:18px 0 8px;
+}
+.support-box input,.support-box select{margin-bottom:0}
+.pay-details{display:grid;gap:14px;margin:28px 0}
+.pay-row{
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  background:#070707;border:1px solid var(--line);border-radius:20px;padding:22px;
+}
+.pay-row span{
+  display:block;color:var(--muted);font-size:11px;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase;
+}
+.pay-row strong{
+  display:block;color:var(--gold2);font-size:clamp(26px,5vw,38px);
+  letter-spacing:.08em;line-height:1.15;margin-top:6px;word-break:break-all;
+}
+.pay-row small{display:block;color:var(--text);margin-top:6px;font-weight:700;letter-spacing:.06em}
+.copy-btn{
+  flex:0 0 auto;background:transparent;color:var(--gold2);
+  border:1px solid var(--gold);border-radius:999px;
+  padding:11px 20px;font:inherit;font-size:12px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s;
+}
+.copy-btn:hover{background:var(--gold);color:#111}
+#supportConfirm{width:100%;text-align:center}
+#supportMsg{
+  border:1px solid var(--line);background:rgba(201,164,92,.12);color:var(--gold2);
+  border-radius:16px;padding:16px 18px;margin-top:18px;font-weight:700;
+}
+
 /* Contact */
 .contact-grid{
   display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;margin-top:58px;align-items:start;
@@ -262,6 +326,7 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.08);pa
   .gather-grid img{max-height:none}
   .progression{grid-template-columns:1fr 1fr}
   .partner-grid{grid-template-columns:1fr 1fr}
+  .chapters-grid{grid-template-columns:1fr 1fr}
   .foot-box{grid-template-columns:1fr 1fr}
   .badge{display:none}
   .bars{flex-direction:column;height:auto}
@@ -276,7 +341,10 @@ footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.08);pa
   .logo{font-size:19px}
   .countdown{grid-template-columns:repeat(4,1fr);gap:7px}
   .countdown-box{padding:18px}
-  .progression,.partner-grid,.foot-box,.form-row{grid-template-columns:1fr}
+  .progression,.partner-grid,.chapters-grid,.foot-box,.form-row{grid-template-columns:1fr}
   .hero-actions .btn{width:100%;text-align:center}
   .register-box{padding:24px}
+  .support-box{padding:26px 22px}
+  .pay-row{align-items:flex-start}
+  .chapter-num{font-size:46px}
 }
