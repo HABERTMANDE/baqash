@@ -153,13 +153,16 @@ function renderRegistrations(list) {
 }
 
 async function loadRegistrations() {
+  renderRegistrations([]);
   try {
-    const res = await fetch(SHEET_URL + "?t=" + Date.now());
-    const data = await res.json();
+    const res = await fetch(SHEET_URL + "?t=" + Date.now(), { redirect: "follow" });
+    const text = await res.text();
+    const data = JSON.parse(text);
     renderRegistrations(Array.isArray(data) ? data : []);
   } catch (e) {
-    const count = document.getElementById("regCount");
-    if (count) count.textContent = "Registration is open.";
+    const wall = document.getElementById("expectWall");
+    if (wall) wall.innerHTML = `<div class="card"><p>Loading registrations failed: ${escapeHtml(e.message)}</p></div>`;
+    console.error("BAQASH load failed", e);
   }
 }
 
