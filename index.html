@@ -9,24 +9,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* BAQASH featured navigation links */
-.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-actions{display:flex;align-items:center;gap:18px;min-width:0}
 .revival-feature{display:inline-flex!important;align-items:center;gap:10px;text-decoration:none!important;padding:9px 13px 9px 9px;border:1px solid rgba(198,170,105,.38);border-radius:999px;background:linear-gradient(135deg,rgba(198,170,105,.13),rgba(255,255,255,.025));transition:all .25s ease}
 .revival-feature:hover{border-color:#c6aa69;background:rgba(198,170,105,.17);transform:translateY(-2px)}
-.revival-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:rgba(198,170,105,.13);border:1px solid rgba(198,170,105,.3)}
+.revival-mark{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:50%;background:rgba(198,170,105,.13);border:1px solid rgba(198,170,105,.3)}
 .revival-mark svg{width:25px;height:25px;stroke:#c6aa69;stroke-width:1.5;stroke-linecap:round}
 .revival-label{display:flex;flex-direction:column;gap:2px;line-height:1.1}
 .revival-label small{font-size:8px;letter-spacing:2px;color:#c6aa69;font-weight:700}
 .revival-label strong{font-size:13px;font-weight:600;color:#f4f0e7;white-space:nowrap}
 .revival-arrow{font-size:15px;color:#c6aa69;margin-left:2px}
-.menu a.journeys-menu-link,.menu a.revival-menu-link{display:flex;align-items:center;gap:14px;text-align:left}
-.menu-link-icon{width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(198,170,105,.35);border-radius:50%;display:grid;place-items:center;color:#c6aa69;font-size:20px}
-.menu a.journeys-menu-link>span:nth-child(2),.menu a.revival-menu-link>span:nth-child(2){display:flex;flex-direction:column;gap:4px}
-.menu a.journeys-menu-link strong,.menu a.revival-menu-link strong{font-size:inherit;letter-spacing:.04em}
-.menu a.journeys-menu-link small,.menu a.revival-menu-link small{font-size:10px;letter-spacing:.04em;opacity:.65}
-.menu-link-arrow{margin-left:auto;color:#c6aa69}
+.menu a.journeys-menu-link,.menu a.revival-menu-link{display:flex;align-items:center;gap:14px;text-align:left;box-sizing:border-box;width:100%;min-width:0}
+.menu-link-icon{width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(198,170,105,.35);border-radius:50%;display:grid;place-items:center;color:#c6aa69;font-size:20px;overflow:hidden}
+.menu-link-icon svg{width:23px;height:23px;display:block;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
+.menu a.journeys-menu-link>span:nth-child(2),.menu a.revival-menu-link>span:nth-child(2){display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:4px}
+.menu a.journeys-menu-link strong,.menu a.revival-menu-link strong{font-size:inherit;letter-spacing:.04em;line-height:1.25}
+.menu a.journeys-menu-link small,.menu a.revival-menu-link small{font-size:10px;letter-spacing:.04em;opacity:.65;line-height:1.4;white-space:normal}
+.menu-link-arrow{flex:0 0 auto;margin-left:auto;color:#c6aa69;font-size:18px}
 .menu a.journeys-menu-link{border:1px solid rgba(198,170,105,.4);background:rgba(198,170,105,.09);padding:12px 14px;border-radius:8px}
+.menu a.revival-menu-link{border:1px solid rgba(198,170,105,.25);background:linear-gradient(110deg,rgba(198,170,105,.11),rgba(255,255,255,.025));padding:12px 14px;border-radius:8px}
 .menu a.journeys-menu-link:hover,.menu a.revival-menu-link:hover{background:rgba(198,170,105,.15)}
-@media(max-width:600px){.nav-actions{gap:9px}.revival-feature{gap:7px;padding:6px 9px 6px 6px}.revival-mark{width:31px;height:31px}.revival-label small{font-size:7px}.revival-label strong{font-size:11px}.revival-arrow{font-size:12px}}
+@media(max-width:600px){
+  /* Keep the top bar clean: Revival Streams remains prominent inside the menu. */
+  nav{gap:10px}
+  nav .logo{min-width:0;max-width:calc(100% - 62px)}
+  .nav-actions{gap:0;flex:0 0 auto}
+  .revival-feature{display:none!important}
+  .menu{box-sizing:border-box;width:min( calc(100vw - 28px), 390px );max-width:calc(100vw - 28px);padding:14px}
+  .menu a.journeys-menu-link,.menu a.revival-menu-link{display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;column-gap:12px;width:100%;padding:13px 12px;margin:7px 0;min-height:66px;white-space:normal}
+  .menu-link-icon{width:40px;height:40px;flex:none}
+  .menu a.journeys-menu-link>span:nth-child(2),.menu a.revival-menu-link>span:nth-child(2){min-width:0;width:100%;gap:4px}
+  .menu a.journeys-menu-link strong,.menu a.revival-menu-link strong{font-size:12px;line-height:1.3;white-space:normal}
+  .menu a.journeys-menu-link small,.menu a.revival-menu-link small{font-size:9px;line-height:1.4;letter-spacing:.02em;white-space:normal;overflow-wrap:anywhere}
+  .menu-link-arrow{margin:0;justify-self:end;font-size:18px}
+}
+@media(max-width:360px){
+  .menu{padding:10px}
+  .menu a.journeys-menu-link,.menu a.revival-menu-link{grid-template-columns:36px minmax(0,1fr) 16px;column-gap:9px;padding:11px 9px}
+  .menu-link-icon{width:36px;height:36px}
+  .menu a.journeys-menu-link strong,.menu a.revival-menu-link strong{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -61,7 +82,7 @@
   <a href="register.html">Register</a>
   <a href="#partner">Partner</a>
   <a href="three-journeys.html" class="journeys-menu-link"><span class="menu-link-icon" aria-hidden="true">✦</span><span><strong>THREE JOURNEYS</strong><small>Understanding · Revelation · Transformation</small></span><span class="menu-link-arrow" aria-hidden="true">↗</span></a>
-  <a href="revival.html" class="revival-menu-link"><span class="menu-link-icon" aria-hidden="true">〰</span><span><strong>Revival Streams</strong><small>Streams of prayer, worship and revival</small></span><span class="menu-link-arrow" aria-hidden="true">↗</span></a>
+  <a href="revival.html" class="revival-menu-link"><span class="menu-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 11c4-4 8-4 12 0s8 4 14 0M3 16c4-4 8-4 12 0s8 4 14 0M3 21c4-4 8-4 12 0s8 4 14 0"/></svg></span><span><strong>Revival Streams</strong><small>Streams of prayer, worship and revival</small></span><span class="menu-link-arrow" aria-hidden="true">↗</span></a>
   <a href="revival.html#support">Support</a>
   <a href="#contact">Contact</a>
 </div>
